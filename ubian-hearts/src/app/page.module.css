@@ -1,0 +1,148 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 40px 60px;
+  text-align: center;
+  position: relative;
+}
+
+.heartsBg {
+  position: absolute; inset: 0;
+  pointer-events: none; overflow: hidden;
+}
+
+.heartFloat {
+  position: absolute;
+  opacity: 0.12;
+  animation: float-up linear infinite;
+}
+
+.eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  color: var(--crimson);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: fadeInUp 0.6s ease both;
+}
+
+.eyebrowLine {
+  display: block; width: 40px; height: 1px; background: var(--crimson);
+}
+
+.title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 24px;
+  animation: fadeInUp 0.6s ease 0.1s both;
+}
+
+.title em { color: var(--crimson); font-style: italic; }
+
+.subtitle {
+  max-width: 580px;
+  margin: 0 auto 48px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--muted);
+  font-weight: 300;
+  animation: fadeInUp 0.6s ease 0.2s both;
+}
+
+.actions {
+  display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+  animation: fadeInUp 0.6s ease 0.3s both;
+}
+
+.btnPrimary {
+  background: var(--crimson); color: #fff;
+  padding: 14px 34px; border-radius: 10px;
+  font-size: 1rem; font-weight: 600;
+  box-shadow: 0 4px 20px rgba(200,16,46,0.35);
+  transition: 0.25s;
+}
+.btnPrimary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,16,46,0.5); }
+
+.btnSecondary {
+  background: transparent; color: var(--text);
+  border: 1.5px solid var(--border);
+  padding: 14px 34px; border-radius: 10px;
+  font-size: 1rem; font-weight: 500;
+  transition: 0.25s;
+}
+.btnSecondary:hover { border-color: var(--crimson); color: var(--crimson); }
+
+.statsBar {
+  display: flex; justify-content: center; gap: 60px;
+  flex-wrap: wrap; margin-top: 60px; padding-top: 40px;
+  border-top: 1px solid var(--border);
+  width: 100%; max-width: 800px;
+  animation: fadeInUp 0.6s ease 0.4s both;
+}
+
+.statItem { text-align: center; }
+
+.statNum {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem; font-weight: 700; color: var(--gold);
+  display: block;
+}
+
+.statLabel {
+  font-size: 0.78rem; color: var(--muted);
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+/* FEATURES */
+.featuresSection {
+  width: 100%; max-width: 1100px; margin-top: 100px; text-align: left;
+}
+
+.featHeading {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 700;
+  margin-bottom: 32px; text-align: center;
+}
+
+.featGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.featCard {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px; padding: 24px;
+  transition: 0.25s;
+}
+.featCard:hover {
+  border-color: rgba(200,16,46,0.5);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+
+.featIcon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: rgba(200,16,46,0.15);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; margin-bottom: 14px;
+}
+
+.featCard h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; }
+.featCard p { color: var(--muted); font-size: 0.83rem; line-height: 1.6; }
+
+@media (max-width: 768px) {
+  .statsBar { gap: 30px; }
+  .hero { padding: 100px 20px 60px; }
+}
